@@ -175,7 +175,13 @@ export function CategoryCard({
             <Text style={styles.execLabel}>ביצוע</Text>
             <Text style={styles.execAmount}>{formatCurrency(actual)}</Text>
             {budget > 0 && (
-              <Text style={[styles.execPct, { color: pctColor }]}>{displayPct}%</Text>
+              <>
+                <Text style={[styles.execLabel, styles.remainingLabel]}>יתרה</Text>
+                <Text style={[styles.remainingAmount, isOver && { color: '#ef4444' }]}>
+                  {isOver ? `-${formatCurrency(overrunAmount)}` : formatCurrency(budget - actual)}
+                </Text>
+                <Text style={[styles.execPct, { color: pctColor }]}>{displayPct}%</Text>
+              </>
             )}
           </View>
         ) : (
@@ -359,6 +365,14 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     color: '#1a2e0d',
+  },
+  remainingLabel: {
+    marginStart: 6,
+  },
+  remainingAmount: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#386A20',
   },
   execPct: {
     fontSize: 13,

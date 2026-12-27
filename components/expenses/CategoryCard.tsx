@@ -151,8 +151,16 @@ export function CategoryCard({
         >
           <View style={styles.nameRow}>
             <Text style={styles.categoryName}>{category.name}</Text>
-            {isOver && (
-              <Text style={styles.overrunBadge}>+{formatCurrency(overrunAmount)}</Text>
+            {type === 'expense' ? (
+              loaded && budget > 0 && (
+                <Text style={[styles.overrunBadge, !isOver && styles.remainingPositive]}>
+                  {isOver ? `-${formatCurrency(overrunAmount)}` : formatCurrency(budget - actual)}
+                </Text>
+              )
+            ) : (
+              isOver && (
+                <Text style={styles.overrunBadge}>+{formatCurrency(overrunAmount)}</Text>
+              )
             )}
           </View>
         </TouchableOpacity>
@@ -175,13 +183,7 @@ export function CategoryCard({
             <Text style={styles.execLabel}>ביצוע</Text>
             <Text style={styles.execAmount}>{formatCurrency(actual)}</Text>
             {budget > 0 && (
-              <>
-                <Text style={[styles.execLabel, styles.remainingLabel]}>יתרה</Text>
-                <Text style={[styles.remainingAmount, isOver && { color: '#ef4444' }]}>
-                  {isOver ? `-${formatCurrency(overrunAmount)}` : formatCurrency(budget - actual)}
-                </Text>
-                <Text style={[styles.execPct, { color: pctColor }]}>{displayPct}%</Text>
-              </>
+              <Text style={[styles.execPct, { color: pctColor }]}>{displayPct}%</Text>
             )}
           </View>
         ) : (
@@ -333,6 +335,9 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#ef4444',
   },
+  remainingPositive: {
+    color: '#386A20',
+  },
   addBtn: {
     width: 40,
     height: 40,
@@ -365,14 +370,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     color: '#1a2e0d',
-  },
-  remainingLabel: {
-    marginStart: 6,
-  },
-  remainingAmount: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#386A20',
   },
   execPct: {
     fontSize: 13,
